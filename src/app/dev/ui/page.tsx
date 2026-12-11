@@ -73,6 +73,8 @@ import RegistrationModalSection from "./sections/RegistrationModalSection";
 import ScrollTypingSection from "./sections/ScrollTypingSection";
 import { FeaturedProjectCardSection } from "./sections/FeaturedProjectCardSection";
 import { ProjectRowSection } from "./sections/ProjectRowSection";
+import PodiumSection from "./sections/PodiumSection";
+import { LeaderboardTableSection } from "./sections/LeaderboardTableSection";
 import { ProjectTabsSection } from "./sections/ProjectTabsSection";
 import PillarGridSection from "./sections/PillarGridSection";
 import MilestoneTimelineSection from "./sections/MilestoneTimelineSection";
@@ -938,6 +940,117 @@ export default function UIShowcasePage() {
       </section>
 
       <BackToTopButtonSection />
+      <ScheduleTimelineSection />
+      <EventRulesSection />
+      <EventModalSection />
+            <RegistrationModalSection />
+      <ScrollTypingSection />
+      <PillarGridSection />
+      <MilestoneTimelineSection />
+
+      {/* Home metrics */}
+      <section id="metrics-bar" className="space-y-6">
+        <h2 className="text-xl font-semibold">MetricsBar</h2>
+
+        <div className="space-y-3">
+          <p className="text-sm text-fg3">Normal values</p>
+          <MetricsBar
+            metrics={{
+              projects: 12500,
+              events: 240,
+              members: 8500,
+              achievements: 12000,
+            }}
+          />
+        </div>
+
+        <div className="space-y-3">
+          <p className="text-sm text-fg3">Zero values</p>
+          <MetricsBar
+            metrics={{
+              projects: 0,
+              events: 0,
+              members: 0,
+              achievements: 0,
+            }}
+          />
+        </div>
+
+        <div className="space-y-3">
+          <p className="text-sm text-fg3">Loading state</p>
+          <MetricsBarSkeleton />
+        </div>
+      </section>
+
+      {/* Home hero emblem */}
+      <section id="hero-emblem" className="space-y-6">
+        <h2 className="text-xl font-semibold">HeroEmblem</h2>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="space-y-3">
+            <p className="text-sm text-fg3">
+              Upcoming event + photo
+            </p>
+            <HeroEmblem
+              nextEvent={{
+                slug: "open-demo",
+                title: "Open engineering workshop",
+                startsAt: "2026-12-15T10:30:00+05:30",
+              }}
+              photoUrl="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-sm text-fg3">
+              Upcoming event + no photo
+            </p>
+            <HeroEmblem
+              nextEvent={{
+                slug: "open-demo",
+                title: "Open engineering workshop",
+                startsAt: "2026-12-15T10:30:00+05:30",
+              }}
+            />
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-sm text-fg3">No event + photo</p>
+            <HeroEmblem
+              photoUrl="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-sm text-fg3">No event + no photo</p>
+            <HeroEmblem />
+          </div>
+        </div>
+
+        <div className="max-w-md space-y-3">
+          <p className="text-sm text-fg3">
+            Loading state with upcoming event
+          </p>
+          <HeroEmblemSkeleton />
+        </div>
+
+        <div className="max-w-md space-y-3">
+          <p className="text-sm text-fg3">
+            Loading state without upcoming event
+          </p>
+          <HeroEmblemSkeleton showNextEvent={false} />
+        </div>
+      </section>
+
+      <EventCardSection />
+      <FeaturedProjectCardSection />
+      <ProjectRowSection />
+      <PodiumSection />
+      <LeaderboardTableSection />
+      <ProjectTabsSection />
+      <PeopleFiltersSection />
+      <GalleryGridSection />
+      <LightboxSection />
     </div>
   );
 }
