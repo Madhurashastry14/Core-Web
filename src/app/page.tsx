@@ -16,7 +16,6 @@ import { FeaturedProjectCardSkeleton } from "@/components/projects/FeaturedProje
 import { ProjectRowSkeleton } from "@/components/projects/ProjectRowSkeleton";
 import { PeopleScrollerSkeleton } from "@/components/people/PeopleScrollerSkeleton";
 import { AnnouncementBannerSkeleton } from "@/components/ui/AnnouncementBannerSkeleton";
-import { ScrollTyping } from "@/components/ui/ScrollTyping";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Wordmark } from "@/components/brand/Wordmark";
 
@@ -41,15 +40,8 @@ export default function HomePage() {
           <h1 className="text-fg">
             <Wordmark size="hero" />
           </h1>
-          <ScrollTyping
-            text="Built by CoRE, for CoRE."
-            as="p"
-            reservedHeightClass="mt-5 min-h-[2.5rem]"
-            className="text-lg text-fg2"
-          />
           <p className="mt-4 max-w-xl text-base text-fg2">
-            We are the Centre of Research Excellence at VCET Puttur, building
-            practical projects and a stronger engineering community together.
+            A place for collaboration and growth
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link

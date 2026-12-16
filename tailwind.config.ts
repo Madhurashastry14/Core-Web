@@ -28,9 +28,9 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "Inter", "Arial", "sans-serif"],
-        mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
-        display: ["var(--font-display)", "Pixelify Sans", "sans-serif"],
+        sans: ["Futura"],
+        mono: ["Futura"],
+        display: ["Futura"],
       },
       transitionTimingFunction: {
         standard: "cubic-bezier(0.4, 0, 0.2, 1)",

@@ -2,7 +2,6 @@
 
 import "./globals.css";
 import { useEffect } from "react";
-import { inter } from "@/app/fonts";
 import ErrorPage from "@/app/error-page";
 
 const darkTokens = {
@@ -39,7 +38,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="en" className={inter.variable} style={darkTokens}>
+    <html lang="en" style={darkTokens}>
       <body className="min-h-screen bg-bg text-fg2 antialiased">
         <ErrorPage digest={error.digest} reset={reset} />
       </body>
