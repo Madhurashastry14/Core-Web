@@ -12,7 +12,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: {
     default: "CoRE Web",
-    template: "%s | CoRE VCET",
+    template: "%s | CoRE",
   },
   description: "Center of Research and Excellence Platform, VCET Puttur",
 };

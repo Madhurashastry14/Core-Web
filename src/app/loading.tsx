@@ -1,5 +1,4 @@
 import { HeroCommunitySkeleton } from "@/components/home/HeroCommunitySkeleton";
-import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
 import { EventRowSkeleton } from "@/components/events/EventRowSkeleton";
 import { FeaturedProjectCardSkeleton } from "@/components/projects/FeaturedProjectCardSkeleton";
 import { ProjectRowSkeleton } from "@/components/projects/ProjectRowSkeleton";
@@ -61,10 +60,6 @@ export default function HomeLoading() {
       <div className="bg-bg2">
         <AnnouncementBannerSkeleton />
       </div>
-      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <MetricsBarSkeleton />
-      </section>
-
       <LoadingSection
         keyword="FEATURED"
         descriptor="what we're building"

@@ -12,7 +12,7 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
-          aria-label="CoRE VCET home"
+          aria-label="CoRE home"
           className="flex min-h-11 shrink-0 items-center gap-2"
         >
           <Wordmark />

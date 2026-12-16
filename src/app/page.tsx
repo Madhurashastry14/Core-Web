@@ -7,12 +7,10 @@ import {
   HomeAnnouncementsContent,
   HomeEventsContent,
   HomeHeroCommunityContent,
-  HomeMetricsContent,
   HomePeopleContent,
   HomeProjectsContent,
 } from "@/components/home/HomeDataSections";
 import { HeroCommunitySkeleton } from "@/components/home/HeroCommunitySkeleton";
-import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
 import { EventRowSkeleton } from "@/components/events/EventRowSkeleton";
 import { FeaturedProjectCardSkeleton } from "@/components/projects/FeaturedProjectCardSkeleton";
 import { ProjectRowSkeleton } from "@/components/projects/ProjectRowSkeleton";
@@ -24,7 +22,7 @@ import { Wordmark } from "@/components/brand/Wordmark";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: { absolute: "CoRE VCET | Centre of Research Excellence" },
+    title: { absolute: "CoRE | Centre of Research Excellence" },
     description:
       "Explore projects, events, and the community at CoRE, VCET Puttur.",
   };
@@ -85,12 +83,6 @@ export default function HomePage() {
       >
         <HomeAnnouncementsContent />
       </Suspense>
-
-      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Suspense fallback={<MetricsBarSkeleton />}>
-          <HomeMetricsContent />
-        </Suspense>
-      </section>
 
       <HomeSection
         keyword="FEATURED"

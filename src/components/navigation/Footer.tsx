@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 
-import { navLinks } from "./nav-links";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 
@@ -11,12 +10,12 @@ export default function Footer() {
   return (
     <footer className="border-t border-div bg-bg2">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
           {/* Brand */}
           <div>
             <Link
               href="/"
-              aria-label="CoRE VCET home"
+              aria-label="CoRE home"
               className="mb-4 inline-flex min-h-11 items-center"
             >
               <Wordmark />
@@ -26,34 +25,6 @@ export default function Footer() {
               Center of Research and Excellence, Vivekananda College of
               Engineering and Technology, Puttur.
             </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-fg">
-              Quick Links
-            </h2>
-
-            <ul className="grid grid-cols-2 gap-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-fg2 hover:text-fg"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-11 items-center text-sm text-fg2 hover:text-fg"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
           </div>
 
           {/* Location and Social */}
@@ -88,7 +59,7 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-line pt-6 text-center">
           <p className="text-xs text-fg3">
-            © {currentYear} Centre of Research Excellence (CoRE), VCET Puttur.
+            © {currentYear} Centre of Research Excellence (CoRE), Puttur.
           </p>
         </div>
       </div>
