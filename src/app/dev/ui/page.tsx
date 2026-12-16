@@ -359,14 +359,12 @@ export default function UIShowcasePage() {
 
   const singleDemoAnnouncement: Announcement[] = [demoAnnouncements[0]];
 
-  const allSevenSocialLinks: SocialLinkItem[] = [
+  const allSocialLinks: SocialLinkItem[] = [
     { type: "github", url: "https://github.com/core-vcet" },
     { type: "linkedin", url: "https://linkedin.com/company/core-vcet" },
     { type: "instagram", url: "https://instagram.com/core.vcet" },
-    { type: "twitter", url: "https://x.com/core_vcet" },
     { type: "youtube", url: "https://youtube.com/@core-vcet" },
-    { type: "website", url: "https://corevcet.wixsite.com/core" },
-    { type: "email", url: "core.vcet+vcet+queriesfromweb@gmail.com" },
+    { type: "email", url: "core.vcet+queriesfromweb@gmail.com" },
   ];
 
   const socialLinksWithInvalid: SocialLinkItem[] = [
@@ -376,7 +374,6 @@ export default function UIShowcasePage() {
       label: "CoRE GitHub",
     },
     { type: "website", url: "" },
-    { type: "twitter", url: "not-a-valid-url" },
     { type: "website", url: "javascript:alert(1)" },
     { type: "email", url: "core@vcetputtur.ac.in" },
   ];
@@ -783,13 +780,13 @@ export default function UIShowcasePage() {
 
         <div className="space-y-3">
           <h3 className="text-lg font-medium">
-            All 7 Links (360px Wrap Check)
+            Social Links (360px Wrap Check)
           </h3>
           <div className="w-[360px] max-w-full rounded-xl border border-dashed border-line-strong bg-card p-3">
-            <SocialLinks links={allSevenSocialLinks} />
+            <SocialLinks links={allSocialLinks} />
           </div>
           <p className="text-sm text-fg3">
-            Verify all 7 icons wrap onto a second row within 360px without
+            Verify the icons wrap onto a second row within 360px without
             horizontal overflow, and each has an accessible label.
           </p>
         </div>
