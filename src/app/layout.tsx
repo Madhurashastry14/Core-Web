@@ -5,14 +5,13 @@ import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { ToastProvider } from "@/components/ui/ToastProvider";
-import { inter, jetBrainsMono, pixelifySans } from "@/app/fonts";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
     default: "CoRE Web",
-    template: "%s | CoRE VCET",
+    template: "%s | CoRE",
   },
   description: "Center of Research and Excellence Platform, VCET Puttur",
 };
@@ -26,7 +25,6 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetBrainsMono.variable} ${pixelifySans.variable}`}
     >
       <head>
         <ThemeScript />

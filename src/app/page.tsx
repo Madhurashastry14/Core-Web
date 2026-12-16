@@ -6,25 +6,22 @@ import { HomeSection } from "@/components/home/HomeSection";
 import {
   HomeAnnouncementsContent,
   HomeEventsContent,
-  HomeHeroEmblemContent,
-  HomeMetricsContent,
+  HomeHeroCommunityContent,
   HomePeopleContent,
   HomeProjectsContent,
 } from "@/components/home/HomeDataSections";
-import { HeroEmblemSkeleton } from "@/components/home/HeroEmblemSkeleton";
-import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
+import { HeroCommunitySkeleton } from "@/components/home/HeroCommunitySkeleton";
 import { EventRowSkeleton } from "@/components/events/EventRowSkeleton";
 import { FeaturedProjectCardSkeleton } from "@/components/projects/FeaturedProjectCardSkeleton";
 import { ProjectRowSkeleton } from "@/components/projects/ProjectRowSkeleton";
 import { PeopleScrollerSkeleton } from "@/components/people/PeopleScrollerSkeleton";
 import { AnnouncementBannerSkeleton } from "@/components/ui/AnnouncementBannerSkeleton";
-import { ScrollTyping } from "@/components/ui/ScrollTyping";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Wordmark } from "@/components/brand/Wordmark";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: { absolute: "CoRE VCET | Centre of Research Excellence" },
+    title: { absolute: "CoRE | Centre of Research Excellence" },
     description:
       "Explore projects, events, and the community at CoRE, VCET Puttur.",
   };
@@ -43,15 +40,8 @@ export default function HomePage() {
           <h1 className="text-fg">
             <Wordmark size="hero" />
           </h1>
-          <ScrollTyping
-            text="Built by CoRE, for CoRE."
-            as="p"
-            reservedHeightClass="mt-5 min-h-[2.5rem]"
-            className="text-lg text-fg2"
-          />
           <p className="mt-4 max-w-xl text-base text-fg2">
-            We are the Centre of Research Excellence at VCET Puttur, building
-            practical projects and a stronger engineering community together.
+            A place for collaboration and growth
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
@@ -70,8 +60,8 @@ export default function HomePage() {
         </div>
 
         <div className="min-w-0 lg:col-span-6">
-          <Suspense fallback={<HeroEmblemSkeleton showNextEvent={false} />}>
-            <HomeHeroEmblemContent />
+          <Suspense fallback={<HeroCommunitySkeleton showNextEvent={false} />}>
+            <HomeHeroCommunityContent />
           </Suspense>
         </div>
       </section>
@@ -85,12 +75,6 @@ export default function HomePage() {
       >
         <HomeAnnouncementsContent />
       </Suspense>
-
-      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Suspense fallback={<MetricsBarSkeleton />}>
-          <HomeMetricsContent />
-        </Suspense>
-      </section>
 
       <HomeSection
         keyword="FEATURED"

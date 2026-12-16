@@ -33,5 +33,4 @@ export const navLinks: NavLink[] = [
     label: "Gallery",
     href: "/gallery",
   },
-  { label: "Join", href: "/join" },
 ];

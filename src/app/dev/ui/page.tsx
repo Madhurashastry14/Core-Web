@@ -87,8 +87,8 @@ import { AchievementCardSection } from "@/components/achievements/AchievementCar
 
 import { MetricsBar } from "@/components/home/MetricsBar";
 import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
-import { HeroEmblem } from "@/components/home/HeroEmblem";
-import { HeroEmblemSkeleton } from "@/components/home/HeroEmblemSkeleton";
+import { HeroCommunity } from "@/components/home/HeroCommunity";
+import { HeroCommunitySkeleton } from "@/components/home/HeroCommunitySkeleton";
 
 function ToastSection() {
   const { toast } = useToast();
@@ -359,14 +359,12 @@ export default function UIShowcasePage() {
 
   const singleDemoAnnouncement: Announcement[] = [demoAnnouncements[0]];
 
-  const allSevenSocialLinks: SocialLinkItem[] = [
+  const allSocialLinks: SocialLinkItem[] = [
     { type: "github", url: "https://github.com/core-vcet" },
     { type: "linkedin", url: "https://linkedin.com/company/core-vcet" },
     { type: "instagram", url: "https://instagram.com/core.vcet" },
-    { type: "twitter", url: "https://x.com/core_vcet" },
     { type: "youtube", url: "https://youtube.com/@core-vcet" },
-    { type: "website", url: "https://corevcet.wixsite.com/core" },
-    { type: "email", url: "core.vcet+vcet+queriesfromweb@gmail.com" },
+    { type: "email", url: "core.vcet+queriesfromweb@gmail.com" },
   ];
 
   const socialLinksWithInvalid: SocialLinkItem[] = [
@@ -376,7 +374,6 @@ export default function UIShowcasePage() {
       label: "CoRE GitHub",
     },
     { type: "website", url: "" },
-    { type: "twitter", url: "not-a-valid-url" },
     { type: "website", url: "javascript:alert(1)" },
     { type: "email", url: "core@vcetputtur.ac.in" },
   ];
@@ -783,13 +780,13 @@ export default function UIShowcasePage() {
 
         <div className="space-y-3">
           <h3 className="text-lg font-medium">
-            All 7 Links (360px Wrap Check)
+            Social Links (360px Wrap Check)
           </h3>
           <div className="w-[360px] max-w-full rounded-xl border border-dashed border-line-strong bg-card p-3">
-            <SocialLinks links={allSevenSocialLinks} />
+            <SocialLinks links={allSocialLinks} />
           </div>
           <p className="text-sm text-fg3">
-            Verify all 7 icons wrap onto a second row within 360px without
+            Verify the icons wrap onto a second row within 360px without
             horizontal overflow, and each has an accessible label.
           </p>
         </div>
@@ -988,16 +985,16 @@ export default function UIShowcasePage() {
         </div>
       </section>
 
-      {/* Home hero emblem */}
-      <section id="hero-emblem" className="space-y-6">
-        <h2 className="text-xl font-semibold">HeroEmblem</h2>
+      {/* Home hero community */}
+      <section id="hero-community" className="space-y-6">
+        <h2 className="text-xl font-semibold">HeroCommunity</h2>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="space-y-3">
             <p className="text-sm text-fg3">
               Upcoming event + photo
             </p>
-            <HeroEmblem
+            <HeroCommunity
               nextEvent={{
                 slug: "open-demo",
                 title: "Open engineering workshop",
@@ -1011,7 +1008,7 @@ export default function UIShowcasePage() {
             <p className="text-sm text-fg3">
               Upcoming event + no photo
             </p>
-            <HeroEmblem
+            <HeroCommunity
               nextEvent={{
                 slug: "open-demo",
                 title: "Open engineering workshop",
@@ -1022,14 +1019,14 @@ export default function UIShowcasePage() {
 
           <div className="space-y-3">
             <p className="text-sm text-fg3">No event + photo</p>
-            <HeroEmblem
+            <HeroCommunity
               photoUrl="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
             />
           </div>
 
           <div className="space-y-3">
             <p className="text-sm text-fg3">No event + no photo</p>
-            <HeroEmblem />
+            <HeroCommunity />
           </div>
         </div>
 
@@ -1037,14 +1034,14 @@ export default function UIShowcasePage() {
           <p className="text-sm text-fg3">
             Loading state with upcoming event
           </p>
-          <HeroEmblemSkeleton />
+          <HeroCommunitySkeleton />
         </div>
 
         <div className="max-w-md space-y-3">
           <p className="text-sm text-fg3">
             Loading state without upcoming event
           </p>
-          <HeroEmblemSkeleton showNextEvent={false} />
+          <HeroCommunitySkeleton showNextEvent={false} />
         </div>
       </section>
 

@@ -49,7 +49,8 @@ export default async function AboutPage() {
       <SectionHeader
         keyword="ABOUT"
         descriptor="CoRE"
-        description="Centre of Research and Engineering"
+        description="Center of Research and Excellence"
+        descriptionBelow
         as="h1"
       />
 

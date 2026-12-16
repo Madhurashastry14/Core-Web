@@ -31,7 +31,7 @@ export function MemberPortraitCard({
         src={member.photoUrl}
         alt={`${member.name} portrait`}
         placeholder="Photo here: 4:5 portrait"
-        className="transition-colors group-hover:border-line-strong group-hover:grayscale-0 group-focus-visible:border-line-strong group-focus-visible:grayscale-0"
+        className="transition-colors group-hover:border-line-strong group-focus-visible:border-line-strong"
       />
       <span className="mt-4 block break-words font-display text-2xl leading-tight text-fg">
         {member.name}

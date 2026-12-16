@@ -1,6 +1,6 @@
 # CoRE Design System & Visual Specification
 
-> **Official Name:** Centre of Research Excellence (CoRE), VCET Puttur  
+> **Official Name:** Center of Research and Excellence (CoRE), VCET Puttur<br>
 > **Repository:** `core-vcet/Core-Web`  
 > **Reference Prototype:** `reference/core_vcet_platform_prototype.html` _(visual & flow contract)_  
 > **API Contract:** [`docs/API_REFERENCE.md`](./API_REFERENCE.md)
@@ -73,7 +73,7 @@ Worst-case ratios across the surfaces above (`--bg`, `--bg2`, `--card`, `--card-
 - **Softened palette vs. earlier canonical palette:** the earlier tokens used near-pure extremes (`--bg: #050505` / `#FFFFFF`, `--text: #FFFFFF` / `#050505`, primary button `#FFFFFF` / `#050505`). They are replaced by the soft values above. `--line-strong` is new.
 - **Prototype:** `reference/core_vcet_platform_prototype.html` uses slightly different neutral steps (`--card: #141414` / `#F2F3F5`, `--card-hover: #1A1A1A` / `#E9EAEF`, `--div: #222222` / `#E2E4E8`, `--line: #333333` / `#D0D3D9`, `--text: #FFFFFF` / `#0A0A0A`, `--text3: #888888`). Prefer the tokens in the table above when implementing Next.js components, and update the prototype's `:root` / `html.light` blocks to match so visual comparisons stay valid.
 - **Exception, QR codes:** QR passes (registration) stay pure black on pure white in both themes so they scan reliably. This is the only place `#000000` / `#FFFFFF` are allowed.
-- **Pending App Migration:** `src/app/globals.css` and `tailwind.config.ts` still contain legacy `#0B0F17` / `#06B6D4` tokens from before the monochrome redesign and should be migrated to the CSS variables above.
+- `src/app/globals.css` defines the theme variables. `tailwind.config.ts` maps them to utilities such as `bg-bg`, `text-fg`, and `border-div`.
 
 ### Expressing Status Without Color
 
@@ -84,25 +84,26 @@ Status, urgency, and selection states are communicated strictly through **font w
 
 ---
 
-## 2. Typography Hierarchy & Strict Usage Guardrails
+## 2. Typography and wordmark
 
-Three typefaces work together with strict boundaries:
+The site uses **Futura** for all three Tailwind font families. Use size, weight, spacing, and contrast to distinguish roles.
 
-| Token / Class                      | Font Stack                                                                                                     | Usage Rules                                                                                                                                                                                                      |
-| :--------------------------------- | :------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--font-sans` (`font-sans`)        | `'Inter', system-ui, sans-serif`                                                                               | **Default everywhere:** body copy (`15px` base, `line-height: 1.6`, minimum `14px` for readable prose), navigation links, buttons, form labels/inputs, card descriptions, and outlined second lines of headings. |
-| `--font-mono` (`font-mono`)        | `'JetBrains Mono', monospace`                                                                                  | **Strictly constrained:** dates, seat counts, live metric numbers, rank/position counters, tech stack chips, and audit log timestamps/action tags. **Never** use on nav items, headings, buttons, or paragraphs. |
-| `--font-display` (`.font-display`) | `'Pixelify Sans', 'Press Start 2P', 'Courier New', monospace` _(TODO: replace with official font if supplied)_ | **Strictly >= 24px (`text-2xl`+)** with `text-rendering: optimizeSpeed; font-feature-settings: 'liga' 0; -webkit-font-smoothing: none;`.                                                                         |
+| Role | Implementation | Usage |
+| --- | --- | --- |
+| Body | `body` and `font-sans` | The body defaults to 15px with a line height of 1.6. Navigation, controls, prose, and outlined descriptors inherit the family. |
+| Metadata | `font-mono` | Dates, counts, and labels use the same proportional Futura face. Allow for variable character widths. |
+| Display | `font-display` | Use for the CoRE wordmark, uppercase section keywords, and selected prominent headings, names, and podium ranks. |
 
-### `Pixelify Sans` (`.font-display`) Allowlist & Denylist
+**Font availability.** The app relies on locally installed Futura. It supplies no webfont or explicit fallback family, so browsers may display a different typeface. Check wrapping on devices without Futura.
 
-- **Allowed ONLY on:**
-  1. Header wordmark (`core` at `24px`)
-  2. Hero primary wordmark (`core` at `36px–72px`, paired with `VCET` in `Inter`)
-  3. One-word section header Line 1 keywords (`FEATURED`, `UPCOMING`, `COMMUNITY`, `PROJECTS`, `EVENTS`, `PEOPLE`, `LEADERBOARD`, `RECOGNITION`, `GALLERY`, `ABOUT`, `JOIN`, `ADMIN`)
-  4. Community Lead names in the People scroller and Member modal (`>= 24px`)
-  5. Leaderboard Top-3 podium rank badges & column numerals (`#1`, `1`, `#2`, `2`, `#3`, `3`)
-- **Forbidden on:** Body paragraphs, navigation links, buttons, form controls, multi-word headings, event titles, dense directory/table rows, or any text `< 24px`.
+[Global CSS](../src/app/globals.css) sets the body and display styles. The display class requests `text-rendering: optimizeSpeed`, disables standard ligatures, and sets `-webkit-font-smoothing: none`. [Tailwind configuration](../tailwind.config.ts) defines the three family utilities.
+
+### Wordmark and tagline
+
+Keep the capitalization **CoRE** at every size. The [wordmark](../src/components/brand/Wordmark.tsx) appears on its own without a VCET suffix.
+
+- In the sticky navbar, center **Learn Apply Enjoy** in a single 12px line below the 24px wordmark. Both lines form one home link. The tagline is static across pages.
+- In the homepage hero, use the wordmark at 36px by default, 48px from `sm`, and 72px from `lg`. Keep the tagline in the navbar.
 
 ---
 
@@ -110,25 +111,25 @@ Three typefaces work together with strict boundaries:
 
 ### 3.1 Oversized Two-Line Section Header Pattern
 
-Used consistently at the top of every view and major Home section:
+The shared `SectionHeader` appears on public pages and major homepage sections.
 
 - **Line 1:** Single uppercase keyword in `.font-display` (`text-3xl sm:text-5xl lg:text-6xl`, solid `var(--text)`).
-- **Line 2:** Secondary descriptor in `Inter` with `.text-outline` (`-webkit-text-stroke: 1.5px var(--text); color: transparent;`).
-- **Rule & Right Metadata:** Full-width `1px` bottom border (`border-[var(--div)]`), paired on the right with a concise 1-sentence description and an `"ALL <SECTION> →"` navigation button (`min-h-[44px]`).
+- **Line 2:** Secondary descriptor in Futura with `.text-outline` (`-webkit-text-stroke: 1.5px var(--text); color: transparent;`).
+- A full-width 1px divider sits below the header. Optional descriptions and actions sit below the title on small screens and align right from `md`.
+- On About, set `descriptionBelow` to keep **Center of Research and Excellence** left-aligned directly below the outlined **CoRE** at every width.
 
 ### 3.2 Varied-Density Section Layouts
 
 Avoid repeating identical card grids across sections:
 
-- **Home Hero:** `12-column` split — left: `core VCET` wordmark, scroll-typing tagline (`"Built by CoRE, for CoRE."`), intro paragraph, and primary/secondary CTAs; right: oversized CoRE emblem inside a slow dashed orbiting ring (`.emblem-orbit`) above a `4:3` real team photo slot (`[Photo here: team at work]`) with a next-event caption strip.
+- The **homepage hero** stacks on small screens. From `lg`, each side spans six of twelve columns. The left side shows **CoRE**, “A place for collaboration and growth”, and the **Join CoRE** and **Explore projects** links. The community panel occupies the right side.
 - **Projects:** `1` large `12-column` Featured System hero card (`16:9` cover slot, lead avatar slot, max `4` tech chips + `+N` overflow, Live/Repo/Specs CTAs) followed by **compact horizontal list rows** for remaining systems.
 - **Events:**
-  - _Home:_ Vertical **timeline rows** with monospace date pillar (`MAR` / `14`), wrapping title (never truncated), type tag (`Workshop` / `Hackathon` / `Talk`), audience tag (`VCET Only` / `Open to all`), status pill (`OPEN` / `CLOSED` / `COMPLETED`), seat count (`[registered / capacity seats]`), and disabled `"Registration Closed"` button when closed.
+  - _Home:_ Vertical **timeline rows** with `font-mono` date column (`MAR` / `14`), wrapping title (never truncated), type tag (`Workshop` / `Hackathon` / `Talk`), audience tag (`VCET Only` / `Open to all`), status pill (`OPEN` / `CLOSED` / `COMPLETED`), seat count (`[registered / capacity seats]`), and disabled `"Registration Closed"` button when closed.
   - _Events Page:_ `16:9` poster-first cards with full wrapping titles, venue/team/seat metadata, and schedule/rules modal trigger.
 - **People:**
   - _Scroller:_ Horizontal `scroll-snap` (`snap-x mandatory`) `4:5` portrait cards (`[Photo here: 4:5 portrait]`), keyboard operable (`tabindex="0"`), with visible `44px` Previous/Next buttons and a `"1 / N"` position indicator (zero overlapping coverflow).
   - _Directory:_ Dense single-column divided rows (`border-b border-[var(--div)]`) showing initials/avatar, wrapping full name and role, batch, department, an outlined `Alumni` pill where relevant, up to `3` skill chips, GitHub handle, and contribution count. The lead spotlight uses members who lead published projects.
-- **Grayscale Media Treatment:** All photo slots and images (`.core-photo`, `.photo-slot`) render in monochrome (`filter: grayscale(1)`) by default and transition smoothly (`250ms ease`) to full color (`filter: grayscale(0)`) on hover or focus.
 
 ---
 
@@ -136,16 +137,16 @@ Avoid repeating identical card grids across sections:
 
 | Route / Modal                  | UI Features & Controls                                                                                                                          | Live Backend Endpoint(s)                                                                                                                                                                         |
 | :----------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`#home`**                    | Hero, live announcements strip, 4-stat DB counter strip, featured project + compact rows, upcoming events timeline, leads scroller              | `GET /api/announcements`, `GET /api/projects`, `GET /api/events`, `GET /api/members`, `GET /api/settings`                                                                                        |
+| **`#home`**                    | Hero, live announcements strip, featured project + compact rows, upcoming events timeline, leads scroller              | `GET /api/announcements`, `GET /api/projects`, `GET /api/events`, `GET /api/members`, `GET /api/settings`                                                                                        |
 | **`#projects`**                | Domain filter tabs, search input, featured hero, compact project rows, and a project modal with cover, status, stack, team, demo, repository, and optional specs links | `GET /api/projects`, `GET /api/projects/[slug]`                                                                                                                                                  |
 | **`#events`**                  | Series filter tabs, `16:9` poster cards, seat counts, open/closed registration state                                                            | `GET /api/events`, `GET /api/events/[slug]`, `POST /api/events/[slug]/register`, `GET /api/me/registrations`                                                                                     |
 | **`#people`**                  | `4:5` portrait `scroll-snap` lead scroller + filtered, cursor-paginated member and alumni directory                                            | `GET /api/people`, `GET /api/people/[id]`                                                                                                                                                         |
 | **`#leaderboard`** _(Concept)_ | Opt-in privacy notice, category & semester filters, monochrome Top-3 podium, semantic `<table>`                                                 | _(Concept preview — future v1.1 contribution aggregator)_                                                                                                                                        |
 | **`#achievements`**            | Verified award cards with `16:9` certificate slot, issuer/year, team attribution                                                                | `GET /api/achievements`                                                                                                                                                                          |
-| **`#gallery`**                 | `16:9` grayscale-to-color album/photo grid                                                                                                      | `GET /api/gallery`                                                                                                                                                                               |
-| **`#about`**                   | Scroll-typing mission statement, 4 engineering pillars, 2024–2026 milestone timeline                                                            | `GET /api/settings` + static copy                                                                                                                                                                |
+| **`#gallery`**                 | `16:9` full-color album/photo grid                                                                                                              | `GET /api/gallery`                                                                                                                                                                               |
+| **`#about`**                   | Stacked sections for Community (Who We Are), Our mission (What drives us), and Our journey (2024–2026 milestone timeline)                                                            | `GET /api/settings` + static copy                                                                                                                                                                |
 | **`#join`**                    | Recruitment status gate (`joinOpen`), thumb-friendly builder application form                                                                   | `GET /api/settings`, `POST /api/join` (or `/api/membership/apply`), `GET /api/join`                                                                                                              |
-| **`#contact`** _(Footer only)_  | Contact page linked from the Footer, not the primary navigation. Plain Inter `CONTACT` heading (never display font); desktop two-column layout with email, `VCET, Puttur`, and social links on the left and the form on the right; mobile stacks the form first. Form fields: Name, Email, Subject, Message, with a `n / 2000` message counter, inline validation, loading submit button, success toast and panel, and a visually hidden honeypot. | `POST /api/contact` (`ContactInput`; `200` success, `400` field errors, `429` rate limit, `5xx` failure) |
+| **`#contact`** _(Footer only)_  | Contact page linked from the Footer, not the primary navigation. Plain Futura `CONTACT` heading (never display font); desktop two-column layout with email, `VCET, Puttur`, and social links on the left and the form on the right; mobile stacks the form first. Form fields: Name, Email, Subject, Message, with a `n / 2000` message counter, inline validation, loading submit button, success toast and panel, and a visually hidden honeypot. | `POST /api/contact` (`ContactInput`; `200` success, `400` field errors, `429` rate limit, `5xx` failure) |
 | **`#admin`**                   | 4-tab Admin Control Panel: Applications Queue, CoRExchange Logger, Events & Capacity Manager, Site Settings (`joinOpen`) & Audit Log            | `GET/PATCH /api/admin/applications*`, `POST/PATCH /api/admin/events*`, `PATCH /api/admin/settings`, `GET /api/admin/audit-logs`, `GET/PATCH /api/admin/members*`, `POST /api/admin/media/upload` |
 | **Modals**                     | `Project` (cover, specs/stack, lead and contributors, optional demo/repository/specs links), `Event` (schedule/rules), `Registration` (form + QR pass), `Member` (bio/skills/projects/GitHub), `Gallery` (lightbox) | Backed by single-item `GET` and `POST /api/events/[slug]/register`                                                                                                                               |
 
@@ -157,10 +158,10 @@ Avoid repeating identical card grids across sections:
    - An early inline `<script>` in `<head>` reads `localStorage.getItem('core_theme')` and sets `.dark` (default) or `.light` on `<html>` before first paint.
    - `toggleTheme()` updates `html` classes, persists to `localStorage`, and syncs `aria-pressed` across all `.theme-toggle-btn` buttons.
 2. **One-Shot Scroll Typing (`IntersectionObserver`):**
-   - Hero tagline and About mission intro start visually empty inside a height-reserved container (`min-h-[2.5rem]` / `min-h-[5rem]`) with a full `<span class="sr-only">` / `aria-label` copy in the DOM.
+   - Only the About mission uses scroll typing. Reserve `min-h-[5rem]` for the text. A `sr-only` span contains the full statement, and the animated paragraph uses `aria-hidden="true"`.
    - On first intersection (`threshold: 0.05`), text types once at `~25ms/char` with no blinking cursor and no looping.
 3. **Reduced Motion (`prefers-reduced-motion: reduce`):**
-   - Scroll-typing immediately renders the complete string on load; `.emblem-orbit` and all CSS animations/transitions are disabled.
+   - Scroll-typing immediately renders the complete string on load; all CSS animations/transitions are disabled.
 4. **Keyboard, Focus & Touch Targets:**
    - **Minimum Tap Target:** `44px × 44px` (`min-h-[44px] min-w-[44px]`) for all buttons, nav controls, and mobile form inputs.
    - **Focus Ring:** High-contrast `:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }` (the soft `--text` still gives more than `11:1` against every surface).

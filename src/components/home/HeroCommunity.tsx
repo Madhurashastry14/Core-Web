@@ -2,7 +2,7 @@
 
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 
-export interface HeroEmblemProps {
+export interface HeroCommunityProps {
   nextEvent?: {
     slug: string;
     title: string;
@@ -25,38 +25,15 @@ function formatEventDate(value: string) {
   }).format(date);
 }
 
-export function HeroEmblem({
+export function HeroCommunity({
   nextEvent,
   photoUrl,
-}: HeroEmblemProps) {
+}: HeroCommunityProps) {
   return (
     <section
       aria-label="CoRE community"
-      className="mx-auto flex w-full max-w-md flex-col items-center gap-8"
+      className="mx-auto w-full max-w-md"
     >
-      <div className="relative flex aspect-square w-full max-w-[22rem] items-center justify-center overflow-hidden">
-        <div
-          className="emblem-orbit absolute inset-[5%] rounded-full border-2 border-dashed border-line"
-          aria-hidden="true"
-        />
-
-        <div
-          role="img"
-          aria-label="CoRE emblem placeholder"
-          className="h-[65%] w-[65%] bg-fg"
-          style={{
-            maskImage: "url('/brand/core-emblem.svg')",
-            maskRepeat: "no-repeat",
-            maskPosition: "center",
-            maskSize: "contain",
-            WebkitMaskImage: "url('/brand/core-emblem.svg')",
-            WebkitMaskRepeat: "no-repeat",
-            WebkitMaskPosition: "center",
-            WebkitMaskSize: "contain",
-          }}
-        />
-      </div>
-
       <div className="w-full overflow-hidden rounded-sm">
         <PhotoSlot
           aspect="4:3"

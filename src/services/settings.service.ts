@@ -13,7 +13,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   instagramUrl: "",
   joinOpen: true,
   leadershipName: "CoRE Student Lead",
-  leadershipRole: "President, CoRE VCET",
+  leadershipRole: "President, CoRE",
   leadershipMessage:
     "Centre of Research Excellence (CoRE) at VCET Puttur is an active student engineering community building real-world software, AI, and hardware systems.",
 };

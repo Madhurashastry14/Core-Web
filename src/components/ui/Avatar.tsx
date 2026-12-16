@@ -35,7 +35,7 @@ export function Avatar({ name, src, size = 40 }: AvatarProps) {
           src={src}
           alt={name}
           onError={() => setImgError(true)}
-          className="h-full w-full object-cover grayscale transition-[filter] duration-[250ms] ease-out hover:grayscale-0 focus-visible:grayscale-0 group-hover:grayscale-0 group-focus-visible:grayscale-0"
+          className="h-full w-full object-cover"
         />
       ) : (
         <span aria-hidden="true">{getInitials(name)}</span>

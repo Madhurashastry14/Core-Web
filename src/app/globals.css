@@ -56,7 +56,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text2);
-  font-family: var(--font-sans), Inter, Arial, sans-serif;
+  font-family: Futura;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -71,7 +71,7 @@ h6 {
 }
 
 .font-display {
-  font-family: var(--font-display), "Pixelify Sans", sans-serif;
+  font-family: Futura;
   text-rendering: optimizeSpeed;
   font-feature-settings: "liga" 0;
   -webkit-font-smoothing: none;
@@ -156,51 +156,10 @@ h6 {
   background: var(--text);
   color: var(--bg);
 }
-.core-photo,
-.photo-slot {
-  filter: grayscale(1);
-  transition: filter 250ms ease;
-}
-
-.core-photo:hover,
-.photo-slot:hover,
-.core-photo:focus-within,
-.photo-slot:focus-within {
-  filter: grayscale(0);
-}
-
-.gallery-photo-slot {
-  transition: filter 250ms ease;
-}
-
-.gallery-photo-trigger:hover .gallery-photo-slot,
-.gallery-photo-trigger:focus-visible .gallery-photo-slot {
-  filter: grayscale(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .core-photo,
   .photo-slot,
   .gallery-photo-slot {
     transition: none;
-  }
-}
-/* Home hero emblem orbit */
-.emblem-orbit {
-  animation: emblem-orbit 60s linear infinite;
-}
-
-@keyframes emblem-orbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .emblem-orbit {
-    animation: none !important;
   }
 }

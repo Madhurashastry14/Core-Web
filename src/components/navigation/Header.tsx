@@ -12,10 +12,13 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
-          aria-label="CoRE VCET home"
-          className="flex min-h-11 shrink-0 items-center gap-2"
+          aria-label="CoRE home"
+          className="flex min-h-11 shrink-0 flex-col items-center justify-center"
         >
           <Wordmark />
+          <span className="whitespace-nowrap text-xs leading-tight text-fg2">
+            Learn Apply Enjoy
+          </span>
         </Link>
 
         {/* Desktop navigation */}

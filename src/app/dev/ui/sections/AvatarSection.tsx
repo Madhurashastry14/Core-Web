@@ -12,14 +12,14 @@ export function AvatarSection() {
         <h2 className="text-xl font-semibold text-fg">Avatar</h2>
         <p className="mt-1 text-sm text-fg3">
           Circular member avatar in sizes 32, 40, and 64 with initials fallback
-          and a 250ms grayscale-to-color hover and focus transition.
+          and an initials fallback when no photo is available.
         </p>
       </div>
 
       <div className="space-y-5 rounded-xl border border-line-strong bg-card p-5">
         <div>
           <h3 className="mb-3 text-lg font-medium text-fg">
-            With photo (hover or focus to transition to color)
+            With photo
           </h3>
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex flex-col items-center gap-1.5">
