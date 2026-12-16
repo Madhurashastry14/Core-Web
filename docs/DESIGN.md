@@ -120,7 +120,7 @@ Used consistently at the top of every view and major Home section:
 
 Avoid repeating identical card grids across sections:
 
-- **Home Hero:** `12-column` split — left: `core VCET` wordmark, scroll-typing tagline (`"Built by CoRE, for CoRE."`), intro paragraph, and primary/secondary CTAs; right: oversized CoRE emblem inside a slow dashed orbiting ring (`.emblem-orbit`) above a `4:3` real team photo slot (`[Photo here: team at work]`) with a next-event caption strip.
+- **Home Hero:** `12-column` split — left: `core VCET` wordmark, scroll-typing tagline (`"Built by CoRE, for CoRE."`), intro paragraph, and primary/secondary CTAs; right: a `4:3` real team photo slot (`[Photo here: team at work]`) with a next-event caption strip.
 - **Projects:** `1` large `12-column` Featured System hero card (`16:9` cover slot, lead avatar slot, max `4` tech chips + `+N` overflow, Live/Repo/Specs CTAs) followed by **compact horizontal list rows** for remaining systems.
 - **Events:**
   - _Home:_ Vertical **timeline rows** with monospace date pillar (`MAR` / `14`), wrapping title (never truncated), type tag (`Workshop` / `Hackathon` / `Talk`), audience tag (`VCET Only` / `Open to all`), status pill (`OPEN` / `CLOSED` / `COMPLETED`), seat count (`[registered / capacity seats]`), and disabled `"Registration Closed"` button when closed.
@@ -160,7 +160,7 @@ Avoid repeating identical card grids across sections:
    - Hero tagline and About mission intro start visually empty inside a height-reserved container (`min-h-[2.5rem]` / `min-h-[5rem]`) with a full `<span class="sr-only">` / `aria-label` copy in the DOM.
    - On first intersection (`threshold: 0.05`), text types once at `~25ms/char` with no blinking cursor and no looping.
 3. **Reduced Motion (`prefers-reduced-motion: reduce`):**
-   - Scroll-typing immediately renders the complete string on load; `.emblem-orbit` and all CSS animations/transitions are disabled.
+   - Scroll-typing immediately renders the complete string on load; all CSS animations/transitions are disabled.
 4. **Keyboard, Focus & Touch Targets:**
    - **Minimum Tap Target:** `44px × 44px` (`min-h-[44px] min-w-[44px]`) for all buttons, nav controls, and mobile form inputs.
    - **Focus Ring:** High-contrast `:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }` (the soft `--text` still gives more than `11:1` against every surface).

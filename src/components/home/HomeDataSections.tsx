@@ -3,7 +3,7 @@ import { cache } from "react";
 import { AnnouncementBanner } from "@/components/ui/AnnouncementBanner";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { NoProjects, NoUpcomingEvents } from "@/components/ui/EmptyStates";
-import { HeroEmblem } from "@/components/home/HeroEmblem";
+import { HeroCommunity } from "@/components/home/HeroCommunity";
 import {
   HomeEventShowcase,
   HomePeopleShowcase,
@@ -162,13 +162,13 @@ export async function HomeEventsContent() {
   }
 }
 
-export async function HomeHeroEmblemContent() {
+export async function HomeHeroCommunityContent() {
   try {
     const result = await getUpcomingEvents();
     const nextEvent = result.items[0];
 
     return (
-      <HeroEmblem
+      <HeroCommunity
         nextEvent={
           nextEvent
             ? {
@@ -181,8 +181,8 @@ export async function HomeHeroEmblemContent() {
       />
     );
   } catch (error) {
-    console.error("[HomeHeroEmblemContent] Unable to load next event:", error);
-    return <HeroEmblem />;
+    console.error("[HomeHeroCommunityContent] Unable to load next event:", error);
+    return <HeroCommunity />;
   }
 }
 

@@ -1,4 +1,4 @@
-import { HeroEmblemSkeleton } from "@/components/home/HeroEmblemSkeleton";
+import { HeroCommunitySkeleton } from "@/components/home/HeroCommunitySkeleton";
 import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
 import { EventRowSkeleton } from "@/components/events/EventRowSkeleton";
 import { FeaturedProjectCardSkeleton } from "@/components/projects/FeaturedProjectCardSkeleton";
@@ -54,7 +54,7 @@ export default function HomeLoading() {
           </div>
         </div>
         <div className="lg:col-span-6">
-          <HeroEmblemSkeleton showNextEvent={false} />
+          <HeroCommunitySkeleton showNextEvent={false} />
         </div>
       </section>
 

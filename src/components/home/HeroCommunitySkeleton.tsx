@@ -1,27 +1,19 @@
 ﻿
 import { Skeleton } from "@/components/ui/skeleton";
 
-interface HeroEmblemSkeletonProps {
+interface HeroCommunitySkeletonProps {
   showNextEvent?: boolean;
 }
 
-export function HeroEmblemSkeleton({
+export function HeroCommunitySkeleton({
   showNextEvent = true,
-}: HeroEmblemSkeletonProps) {
+}: HeroCommunitySkeletonProps) {
   return (
     <section
       aria-label="Loading CoRE community section"
       aria-busy="true"
-      className="mx-auto flex w-full max-w-md flex-col items-center gap-8"
+      className="mx-auto w-full max-w-md"
     >
-      <div className="relative flex aspect-square w-full max-w-[22rem] items-center justify-center">
-        <div
-          className="absolute inset-[5%] rounded-full border-2 border-dashed border-line"
-          aria-hidden="true"
-        />
-        <Skeleton className="h-[65%] w-[65%] rounded-full" />
-      </div>
-
       <div className="w-full">
         <Skeleton className="aspect-[4/3] w-full rounded-sm" />
 

@@ -6,12 +6,12 @@ import { HomeSection } from "@/components/home/HomeSection";
 import {
   HomeAnnouncementsContent,
   HomeEventsContent,
-  HomeHeroEmblemContent,
+  HomeHeroCommunityContent,
   HomeMetricsContent,
   HomePeopleContent,
   HomeProjectsContent,
 } from "@/components/home/HomeDataSections";
-import { HeroEmblemSkeleton } from "@/components/home/HeroEmblemSkeleton";
+import { HeroCommunitySkeleton } from "@/components/home/HeroCommunitySkeleton";
 import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
 import { EventRowSkeleton } from "@/components/events/EventRowSkeleton";
 import { FeaturedProjectCardSkeleton } from "@/components/projects/FeaturedProjectCardSkeleton";
@@ -70,8 +70,8 @@ export default function HomePage() {
         </div>
 
         <div className="min-w-0 lg:col-span-6">
-          <Suspense fallback={<HeroEmblemSkeleton showNextEvent={false} />}>
-            <HomeHeroEmblemContent />
+          <Suspense fallback={<HeroCommunitySkeleton showNextEvent={false} />}>
+            <HomeHeroCommunityContent />
           </Suspense>
         </div>
       </section>

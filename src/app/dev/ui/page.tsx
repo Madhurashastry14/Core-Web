@@ -87,8 +87,8 @@ import { AchievementCardSection } from "@/components/achievements/AchievementCar
 
 import { MetricsBar } from "@/components/home/MetricsBar";
 import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
-import { HeroEmblem } from "@/components/home/HeroEmblem";
-import { HeroEmblemSkeleton } from "@/components/home/HeroEmblemSkeleton";
+import { HeroCommunity } from "@/components/home/HeroCommunity";
+import { HeroCommunitySkeleton } from "@/components/home/HeroCommunitySkeleton";
 
 function ToastSection() {
   const { toast } = useToast();
@@ -988,16 +988,16 @@ export default function UIShowcasePage() {
         </div>
       </section>
 
-      {/* Home hero emblem */}
-      <section id="hero-emblem" className="space-y-6">
-        <h2 className="text-xl font-semibold">HeroEmblem</h2>
+      {/* Home hero community */}
+      <section id="hero-community" className="space-y-6">
+        <h2 className="text-xl font-semibold">HeroCommunity</h2>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="space-y-3">
             <p className="text-sm text-fg3">
               Upcoming event + photo
             </p>
-            <HeroEmblem
+            <HeroCommunity
               nextEvent={{
                 slug: "open-demo",
                 title: "Open engineering workshop",
@@ -1011,7 +1011,7 @@ export default function UIShowcasePage() {
             <p className="text-sm text-fg3">
               Upcoming event + no photo
             </p>
-            <HeroEmblem
+            <HeroCommunity
               nextEvent={{
                 slug: "open-demo",
                 title: "Open engineering workshop",
@@ -1022,14 +1022,14 @@ export default function UIShowcasePage() {
 
           <div className="space-y-3">
             <p className="text-sm text-fg3">No event + photo</p>
-            <HeroEmblem
+            <HeroCommunity
               photoUrl="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
             />
           </div>
 
           <div className="space-y-3">
             <p className="text-sm text-fg3">No event + no photo</p>
-            <HeroEmblem />
+            <HeroCommunity />
           </div>
         </div>
 
@@ -1037,14 +1037,14 @@ export default function UIShowcasePage() {
           <p className="text-sm text-fg3">
             Loading state with upcoming event
           </p>
-          <HeroEmblemSkeleton />
+          <HeroCommunitySkeleton />
         </div>
 
         <div className="max-w-md space-y-3">
           <p className="text-sm text-fg3">
             Loading state without upcoming event
           </p>
-          <HeroEmblemSkeleton showNextEvent={false} />
+          <HeroCommunitySkeleton showNextEvent={false} />
         </div>
       </section>
 
